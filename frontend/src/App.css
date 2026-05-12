@@ -1,0 +1,103 @@
+* { box-sizing: border-box; }
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f4f6f8;
+  margin: 0;
+  padding: 20px;
+}
+
+.app {
+  max-width: 700px;
+  margin: 0 auto;
+  background: #fff;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,.1);
+}
+
+h1 { color: #4e73df; margin-top: 0; }
+
+.book-form {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+  padding: 16px;
+  background: #f7f9ff;
+  border-radius: 8px;
+}
+
+.book-form input {
+  padding: 8px 12px;
+  border: 1px solid #dde2f0;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  flex: 1;
+  min-width: 120px;
+}
+
+.book-form button {
+  padding: 8px 18px;
+  background: #4e73df;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.95rem;
+  white-space: nowrap;
+}
+
+.book-form button:hover { background: #3a5fc1; }
+
+.book-list { list-style: none; padding: 0; margin: 0; }
+
+.book-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 16px;
+  border: 1px solid #e8ecf5;
+  border-radius: 8px;
+  margin-bottom: 8px;
+  background: #fff;
+  transition: background 0.2s;
+}
+
+.book-item.read { background: #f0fff8; border-color: #a8e6cf; }
+
+.book-info { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+
+.book-item.read strong { text-decoration: line-through; color: #aaa; }
+
+.author { color: #666; font-size: 0.9rem; }
+
+.year { color: #999; font-size: 0.85rem; }
+
+.book-actions { display: flex; gap: 6px; flex-shrink: 0; }
+
+.btn-read {
+  padding: 5px 10px;
+  background: #1cc88a;
+  color: #fff;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+
+.btn-read:hover { background: #17a673; }
+
+.btn-delete {
+  padding: 5px 10px;
+  background: #e74a3b;
+  color: #fff;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+
+.btn-delete:hover { background: #c0392b; }
+
+.empty { color: #999; text-align: center; padding: 30px; }

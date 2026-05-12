@@ -1,0 +1,20 @@
+# Riippuvuudet (asennetaan npm install:lla)
+node_modules/
+*/node_modules/
+
+# Ympäristömuuttujat – EI KOSKAAN GITIIN!
+.env
+.env.local
+.env.*.local
+
+# Build-tiedostot (generoitu koodi)
+dist/
+build/
+
+# Editorit ja käyttöjärjestelmä
+.DS_Store
+Thumbs.db
+
+# Logit
+*.log
+npm-debug.log*

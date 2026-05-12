@@ -1,0 +1,16 @@
+services:
+  mongodb:
+    image: mongo:7
+    container_name: bookroom-db
+    restart: unless-stopped
+    ports:
+      - "27017:27017"        # host:kontti – sama portti kuin oletuksena
+    volumes:
+      - mongo_data:/data/db  # data säilyy kontin uudelleenkäynnistyksissä
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: admin
+      MONGO_INITDB_ROOT_PASSWORD: salasana123
+      MONGO_INITDB_DATABASE: bookroom
+
+volumes:
+  mongo_data:
