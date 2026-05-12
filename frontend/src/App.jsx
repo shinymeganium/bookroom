@@ -1,10 +1,13 @@
 import { useState, useEffect } from "react";
 import BookForm from "./components/BookForm";
+import { Search } from "./components/Search";
 import BookList from "./components/BookList";
 import "./App.css";
 
 function App() {
   const [books, setBooks] = useState([]);
+  const [mode, setMode] = useState(true);
+  const [query, setQuery] = useState("");
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
@@ -64,11 +67,14 @@ function App() {
     <div className="app">
       <h1>📚 Kirjahuone</h1>
       <BookForm onAdd={addBook} />
+      <Search mode={mode} setMode={setMode} setQuery={setQuery} />
       {loading && <p>Ladataan...</p>}
       {error && <p style={{ color: "red" }}>{error}</p>}
       {!loading && (
         <BookList
           books={books}
+          mode={mode}
+          query={query}
           onDelete={deleteBook}
           onToggleRead={toggleRead}
         />

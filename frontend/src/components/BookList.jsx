@@ -1,11 +1,14 @@
-function BookList({ books, onDelete, onToggleRead }) {
+function BookList({ books, mode, query, onDelete, onToggleRead }) {
+
   if (books.length === 0) {
     return <p className="empty">Ei kirjoja vielä – lisää ensimmäinen!</p>;
   }
 
+  let term = mode ? "title" : "author";
+
   return (
     <ul className="book-list">
-      {books.map((book) => (
+      {books.filter(b => b[term].includes(query)).map((book) => (
         <li key={book._id} className={`book-item ${book.read ? 'read' : ''}`}>
           <div className="book-info">
             <strong>{book.title}</strong>

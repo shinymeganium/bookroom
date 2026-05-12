@@ -18,6 +18,7 @@ function BookForm({ onAdd }) {
   };
 
   return (
+    <>
     <form onSubmit={handleSubmit} className="book-form">
       <input
         name="title"
@@ -44,6 +45,9 @@ function BookForm({ onAdd }) {
       />
       <button type="submit">Lisää kirja</button>
     </form>
+
+
+    </>
   );
 }
 
