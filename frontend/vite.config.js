@@ -8,6 +8,11 @@ export default defineConfig({
     react(),
     babel({ presets: [reactCompilerPreset()] })
   ],
+  test: {
+    environment: 'jsdom',        // simuloi selainta
+    globals: true,               // describe, it, expect ilman importtia
+    setupFiles: './src/test-setup.js',
+  },
   server: {
     proxy: {
       '/api': {

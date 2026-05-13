@@ -1,9 +1,4 @@
-function BookList({ books, mode, query, onDelete, onToggleRead }) {
-
-  if (books.length === 0) {
-    return <p className="empty">Ei kirjoja vielä – lisää ensimmäinen!</p>;
-  }
-
+function BookList({ books, mode, query, onDelete, onToggleRead, currentUserId }) {
   let term = mode ? "title" : "author";
 
   return (
@@ -14,7 +9,9 @@ function BookList({ books, mode, query, onDelete, onToggleRead }) {
             <strong>{book.title}</strong>
             <span className="author">{book.author}</span>
             {book.year && <span className="year">({book.year})</span>}
+            <span className="owner">lisännyt: {book.owner?.username}</span>
           </div>
+
           <div className="book-actions">
             <button
               onClick={() => onToggleRead(book._id, book.read)}
@@ -23,12 +20,11 @@ function BookList({ books, mode, query, onDelete, onToggleRead }) {
             >
               {book.read ? '↩ Lukematon' : '✓ Luettu'}
             </button>
-            <button
-              onClick={() => onDelete(book._id)}
-              className="btn-delete"
-            >
-              Poista
-            </button>
+            
+            {/* Poistonappi näkyy vain kirjan lisänneelle */}
+            {book.owner?._id === currentUserId && (
+              <button onClick={() => onDelete(book._id)} className="btn-delete">Poista</button>
+            )}
           </div>
         </li>
       ))}

@@ -10,6 +10,8 @@ const bookSchema = new mongoose.Schema(
       max: [new Date().getFullYear(), "Vuosi ei voi olla tulevaisuudessa"],
     },
     read: { type: Boolean, default: false },
+    // Viittaus User-malliin – kuka lisäsi tämän kirjan
+    owner:  { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true },
   },
   { timestamps: true }, // lisää automaattisesti createdAt ja updatedAt
 );
